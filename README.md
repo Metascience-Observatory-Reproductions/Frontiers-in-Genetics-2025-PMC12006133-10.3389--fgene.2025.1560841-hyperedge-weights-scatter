@@ -75,6 +75,18 @@ Axis values of the published markers are derived from the PDF positions (see abo
 <tr><td>191</td><td>0.173276</td><td>0.173276</td><td>0.628328</td><td>0.628327</td><td>423.895</td><td>423.895</td><td>443.408</td><td>443.409</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published dot the generator reproduces. Black `+`: the generated value, at the dot's own position on the other axis. Grey ring: a dot that is not reproduced (none in this figure). The second picture is a close-up of one dense region (`python make_overlays.py`).
+
+![Figure 10: 192 of 192 points reproduced](overlays/figure_10_overlay.png)
+
+Figure 10 of Bai et al. 2025 (CC BY 4.0), with markers added.
+
+![Figure 10, close-up: 33 of 33 points in the region reproduced](overlays/figure_10_zoom_dense.png)
+
+Figure 10 of Bai et al. 2025 (CC BY 4.0), with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. **Number of points.** The PDF page holds 192 markers; Table 1 gives 192 samples for 5xFAD (one hyperedge per sample) and the text says the figure shows 192 hyperedges.
@@ -161,6 +173,7 @@ cover the rest of the reproduction.
 | `replay.py` | regenerates the points with NumPy and compares them; writes `compare.csv` |
 | `compare.csv` | published, generated and difference for every value |
 | `checks.py` | the supporting observations |
+| `make_overlays.py`, `overlays/` | draws the reproduced points and the generated values on Figure 10 of the PDF (needs PyMuPDF, matplotlib and `sources/`) |
 | `requirements.txt` | `numpy` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
 
@@ -170,6 +183,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
